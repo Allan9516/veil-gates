@@ -51,3 +51,6 @@ footer{text-align:center;color:var(--muted);font-size:14px;border-top:1px solid 
 .soonart strong{font-family:inherit;font-size:34px;font-weight:400;color:var(--ink)}
 .soonart em{color:#bdb3a3;font-size:16px}
 .soonbtn{opacity:.7;cursor:default}
+
+.thanks{max-width:640px;margin:72px auto 24px;padding:40px 32px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:19px;line-height:1.7;font-style:italic;color:#e6dfd2}
+.thanks p{margin:0 0 14px}.thanks .sig{font-style:normal;color:var(--gold);margin-top:22px;letter-spacing:.05em}
