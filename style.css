@@ -45,3 +45,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;border-top:1px solid 
 .excerpt p.pov{text-align:center;text-indent:0;color:var(--muted);font-style:italic;margin-bottom:26px}
 .excerpt hr+p{text-indent:0}
 @media(max-width:480px){.brand{font-size:21px;white-space:nowrap}.top nav a{margin-left:12px;font-size:13px}}
+
+.soonart{aspect-ratio:5/8;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#3a2f55 0%,#1a1528 55%,#0e0b16 100%);border-bottom:1px solid var(--line)}
+.soonart span{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:12px}
+.soonart strong{font-family:inherit;font-size:34px;font-weight:400;color:var(--ink)}
+.soonart em{color:#bdb3a3;font-size:16px}
+.soonbtn{opacity:.7;cursor:default}
