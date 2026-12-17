@@ -1,5 +1,5 @@
 /* Seasonal greeting.
-   Christmas: from now until 24 December. New Year: 25 December to 1 January.
+   Christmas: from now until 24 December. New Year: 25 December to 2 January.
    Uses the visitor's local date. Test with ?xmas or ?newyear in the URL. */
 (function () {
   var now = new Date(), m = now.getMonth(), d = now.getDate();
@@ -8,7 +8,7 @@
   if (/[?&]xmas\b/.test(q)) mode = 'xmas';
   else if (/[?&]newyear\b/.test(q)) mode = 'newyear';
   else if (m === 11 && d >= 17 && d <= 24) mode = 'xmas';
-  else if ((m === 11 && d >= 25) || (m === 0 && d === 1)) mode = 'newyear';
+  else if ((m === 11 && d >= 25) || (m === 0 && d <= 2)) mode = 'newyear';
   if (!mode) return;
 
   var free = 'https://payhip.com/b/wIOjx';
