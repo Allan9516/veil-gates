@@ -15,6 +15,14 @@ input[type=range]{width:100%;height:32px;accent-color:#d6b46a;margin:0}.t{displa
 <section id="lib"><h1>Your audiobooks</h1><p>Open your MP3 once. The player keeps the book on this device and remembers where you stopped.</p>
 <label class="pick">Open an audiobook<input class="sr" id="file" type="file" accept=".mp3,.m4b,.m4a,audio/*"></label><button type="button" id="inst" style="width:100%" hidden>Install as an app</button><p id="msg" role="status"></p><ul id="books"></ul>
 <details><summary>How it works</summary><p>1. Download the MP3 you bought.</p><p>2. Tap Open an audiobook and choose the file, usually in Downloads.</p><p>3. Press play. Next time, open this page and carry on.</p><p>To keep it as an app: on iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen.</p><p class="m">For the longest storage, add this page to your home screen first, then open the book from there. If your phone ever clears the book, just open the same MP3 again. Your place is saved separately.</p><p class="m">The file never leaves your device.</p></details>
+<details id="hs" open><summary>Put the player on your home screen</summary>
+<p>Then it opens like an app, with its own icon, and you do not need to find this page again.</p>
+<p><b>iPhone and iPad</b></p>
+<p>1. Open this page in Safari.</p><p>2. Tap the Share button (the square with an arrow pointing up). On iPhone it is at the bottom of the screen, on iPad at the top.</p><p>3. Scroll down and tap <b>Add to Home Screen</b>.</p><p>4. Tap <b>Add</b>. The Audiobooks icon is now on your home screen.</p>
+<p><b>Android</b></p>
+<p>1. Open this page in Chrome.</p><p>2. Tap the menu button (three dots) at the top right.</p><p>3. Tap <b>Add to Home screen</b> or <b>Install app</b>.</p><p>4. Tap <b>Install</b> or <b>Add</b>. The Audiobooks icon is now on your home screen.</p>
+<p class="m">If you see the Install as an app button above, you can tap that instead.</p></details>
+<script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('hs').hidden=true;else if(/android/i.test(navigator.userAgent)||/iphone|ipad|ipod/i.test(navigator.userAgent)){}else document.getElementById('hs').open=false}catch(e){}</script>
 <p class="m"><a href="https://allanswrites.com/">More books by Allan S</a></p></section>
 <section id="play" hidden><div class="top"><button type="button" id="back">All books</button><span class="m" id="left"></span></div><img id="cov" alt=""><h2 id="ti"></h2><p id="ch"></p>
 <input type="range" id="sk" min="0" max="1000" value="0" step="1" aria-label="Position in chapter"><div class="t"><span id="t1">0:00</span><span id="t2">0:00</span></div>
