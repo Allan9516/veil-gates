@@ -58,3 +58,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;border-top:1px solid 
 .comments{max-width:760px;margin:3rem auto 2rem;padding:0 1.2rem}
 .comments h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;margin:0 0 .4rem}
 .comments .cnote{opacity:.75;font-size:.95rem;margin:0 0 1.2rem}
+
+.listen{max-width:680px;margin:10px auto 0;padding:26px 0 30px;border-top:1px solid var(--line)}
+.listen h2{font-size:32px;margin:0}.listen p{color:var(--muted);font-size:16px;margin:6px 0 16px}.listen audio{width:100%;display:block;color-scheme:dark}
+.lrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.lrow button{min-height:44px;padding:0 16px;font:15px Lora,serif;color:var(--ink);background:var(--panel);border:1px solid #4a4260;border-radius:4px}
