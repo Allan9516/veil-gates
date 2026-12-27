@@ -4,6 +4,10 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));const h=s/3600|0,m=(s%3600)/60|0,x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
 
 // Books are kept in the browser's own database, on this device only.
+const SER=(()=>{const L={'The Veil Gates':['Bound by Blood and Moon','Bound by Ice and Tide','Bound by Thorn and Twilight','Bound by Sand and Sun','Bound by Wing and Wave','Bound by Frost and Flame','Bound by Light and Shadow'],'Ulf the Unwilling':['The Last Raid',"The Silk King's Hostage",'The Worst Fight in England',"The King's Last Summer",'The Tide at Clontarf'],'The Threefold':['The Girl with Three Shadows','The Winter Door','The Seal Singer','The Water Horse','The Smith Under the Hill'],'Sir Bram the Unready':["The Dragon's Toothache"]};
+  const k=t=>String(t||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim(),m={};let si=0;for(const s in L){L[s].forEach((t,i)=>m[k(t)]={s,n:i+1,o:si*100+i});si++}
+  return t=>{const x=k(t);if(m[x])return m[x];for(const y in m)if(x.startsWith(y+' ')||x.includes(' '+y+' ')||x.endsWith(' '+y))return m[y];return null}})();
+const serLine=t=>{const r=SER(t);return r?r.s+' · Book '+r.n:''};
 const db=new Promise((ok,no)=>{let r;try{r=indexedDB.open('allan-s-audiobooks',1)}catch(e){return no(e)}r.onupgradeneeded=()=>{r.result.createObjectStore('info',{keyPath:'id'});r.result.createObjectStore('file')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});db.catch(()=>{});
 const tx=async(stores,mode,fn)=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction(stores,mode),q=fn(t);t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
 
@@ -33,11 +37,11 @@ const save=()=>{if(bk&&!want&&a.duration)set('place:'+bk.id,{t:a.currentTime,d:a
 
 async function shelf(){
   let L=[];try{L=await tx(['info'],'readonly',t=>t.objectStore('info').getAll())||[]}catch{}
-  L.sort((x,y)=>(get('used:'+y.id,0))-(get('used:'+x.id,0)));urls.forEach(URL.revokeObjectURL);urls=[];
+  L.sort((x,y)=>{const a=SER(x.title),b=SER(y.title);if(a&&b)return a.o-b.o;if(a||b)return a?-1:1;return get('used:'+y.id,0)-get('used:'+x.id,0)});urls.forEach(URL.revokeObjectURL);urls=[];
   $('books').replaceChildren(...L.map(x=>{
     const li=document.createElement('li');li.className='bk';let im;
     if(x.cover){im=document.createElement('img');const u=URL.createObjectURL(x.cover);urls.push(u);im.src=u;im.alt=''}else{im=document.createElement('div');im.className='ph'}
-    const o=document.createElement('button');o.type='button';o.className='o';const b=document.createElement('b'),s=document.createElement('span');b.textContent=x.title;s.className='m';const p=place(x.id);
+    const o=document.createElement('button');o.type='button';o.className='o';const b=document.createElement('b'),s=document.createElement('span');b.textContent=x.title;s.className='m';{const sl=serLine(x.title);if(sl){const q=document.createElement('span');q.className='sr2';q.textContent=sl;o.append(q)}}const p=place(x.id);
     s.textContent=p.t>5?'Continue at '+fmt(p.t)+(p.d?' of '+fmt(p.d):''):'Not started';o.append(b,s);
     o.onclick=async()=>{try{const f=await tx(['file'],'readonly',t=>t.objectStore('file').get(x.id));if(!f)throw 0;open(x,f)}catch{$('msg').textContent='This book is no longer stored here. Open the MP3 again, and it will continue where you stopped.'}};
     const r=document.createElement('button');r.type='button';r.textContent='Remove';let sure=0;r.onclick=async()=>{if(!sure){sure=1;r.textContent='Sure?';setTimeout(()=>{sure=0;r.textContent='Remove'},3000);return}try{await tx(['info','file'],'readwrite',t=>{t.objectStore('info').delete(x.id);t.objectStore('file').delete(x.id)})}catch{}shelf()};
@@ -47,7 +51,7 @@ async function shelf(){
 function open(x,f){
   bk=x;C=x.chapters;cur=-1;$('lib').hidden=true;$('play').hidden=false;scrollTo(0,0);set('used:'+x.id,Date.now());
   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);want=place(x.id).t||0;
-  $('ti').textContent=x.title;const cu=x.cover?URL.createObjectURL(x.cover):'';$('cov').hidden=!cu;if(cu)$('cov').src=cu;$('ch').textContent=x.artist;$('pm').textContent='';
+  $('ti').textContent=x.title;if($('ser'))$('ser').textContent=serLine(x.title);const cu=x.cover?URL.createObjectURL(x.cover):'';$('cov').hidden=!cu;if(cu)$('cov').src=cu;$('ch').textContent=x.artist;$('pm').textContent='';
   $('cl').replaceChildren(...C.map((c,i)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('span'),m=document.createElement('small');b.type='button';s.textContent=c.t;m.textContent=Math.max(1,Math.round((c.e-c.s)/60))+' min';b.append(s,m);b.onclick=()=>{go(c.s);a.play()};li.append(b);return li}));
   $('pv').hidden=$('nx').hidden=!C.length;
   a.src=url;rate(get('rate',1));

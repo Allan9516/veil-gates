@@ -4,6 +4,10 @@ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2200)};
 
 // Books are kept in the browser's own database, on this device only.
+const SER=(()=>{const L={'The Veil Gates':['Bound by Blood and Moon','Bound by Ice and Tide','Bound by Thorn and Twilight','Bound by Sand and Sun','Bound by Wing and Wave','Bound by Frost and Flame','Bound by Light and Shadow'],'Ulf the Unwilling':['The Last Raid',"The Silk King's Hostage",'The Worst Fight in England',"The King's Last Summer",'The Tide at Clontarf'],'The Threefold':['The Girl with Three Shadows','The Winter Door','The Seal Singer','The Water Horse','The Smith Under the Hill'],'Sir Bram the Unready':["The Dragon's Toothache"]};
+  const k=t=>String(t||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim(),m={};let si=0;for(const s in L){L[s].forEach((t,i)=>m[k(t)]={s,n:i+1,o:si*100+i});si++}
+  return t=>{const x=k(t);if(m[x])return m[x];for(const y in m)if(x.startsWith(y+' ')||x.includes(' '+y+' ')||x.endsWith(' '+y))return m[y];return null}})();
+const serLine=t=>{const r=SER(t);return r?r.s+' · Book '+r.n:''};
 const db=new Promise((ok,no)=>{let r;try{r=indexedDB.open('allan-s-library',1)}catch(e){return no(e)}r.onupgradeneeded=()=>{r.result.createObjectStore('info',{keyPath:'id'});r.result.createObjectStore('file')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});db.catch(()=>{});
 const tx=async(stores,mode,fn)=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction(stores,mode),q=fn(t);t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
 
@@ -54,11 +58,11 @@ let urls=[];
 const pos=id=>get('pos:'+id,{c:0,f:0});
 async function shelf(){
   let L=[];try{L=await tx(['info'],'readonly',t=>t.objectStore('info').getAll())||[]}catch{}
-  L.sort((x,y)=>get('used:'+y.id,0)-get('used:'+x.id,0));urls.forEach(URL.revokeObjectURL);urls=[];
+  L.sort((x,y)=>{const a=SER(x.title),b=SER(y.title);if(a&&b)return a.o-b.o;if(a||b)return a?-1:1;return get('used:'+y.id,0)-get('used:'+x.id,0)});urls.forEach(URL.revokeObjectURL);urls=[];
   $('books').replaceChildren(...L.map(x=>{
     const li=document.createElement('li');li.className='bk';let im;
     if(x.cover){im=document.createElement('img');const u=URL.createObjectURL(x.cover);urls.push(u);im.src=u;im.alt=''}else{im=document.createElement('div');im.className='ph'}
-    const o=document.createElement('button');o.type='button';o.className='o';const b=document.createElement('b'),s=document.createElement('span');b.textContent=x.title;s.className='m';
+    const o=document.createElement('button');o.type='button';o.className='o';const b=document.createElement('b'),s=document.createElement('span');b.textContent=x.title;s.className='m';{const sl=serLine(x.title);if(sl){const q=document.createElement('span');q.className='sr2';q.textContent=sl;o.append(q)}}
     const p=pos(x.id),n=(get('bm:'+x.id,[])).length,pct=x.n?Math.round((p.c+p.f)/x.n*100):0;
     s.textContent=(p.c||p.f>0.01?'Read '+Math.min(100,pct)+'%':'Not started')+(n?' · '+n+' bookmark'+(n>1?'s':''):'');o.append(b,s);
     o.onclick=async()=>{try{const f=await tx(['file'],'readonly',t=>t.objectStore('file').get(x.id));if(!f)throw 0;await open(x.id,f)}catch{$('msg').textContent='This book is no longer stored here. Open the EPUB again, and it will continue where you stopped.'}};
