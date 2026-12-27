@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>E-book reader · Allan S</title>
+<meta name="description" content="A free e-book reader for books by Allan S. Open your EPUB once, read it in the browser, and keep bookmarks.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Library"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0d0b14">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>:root{color-scheme:dark;--bg:#0d0b14;--fg:#ece6da;--mute:#a79f92;--line:#2a2535;--btn:#16131f;--bd:#4a4260;--gold:#d6b46a}
+body.light{color-scheme:light;--bg:#fbf8f1;--fg:#222;--mute:#6b645a;--line:#e2dccf;--btn:#f1ece1;--bd:#cfc6b4;--gold:#8a6a1f}
+body.sepia{color-scheme:light;--bg:#f3e7cf;--fg:#3b2f22;--mute:#7a6a55;--line:#dccaa6;--btn:#eadbbd;--bd:#c9b28a;--gold:#8a5a14}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Lora,Georgia,serif}main{max-width:620px;margin:0 auto;padding:24px 18px 60px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}h1{font-size:38px}h2{font-size:26px}p{margin:10px 0}.m{color:var(--mute);font-size:15px}a{color:var(--gold)}
+button,.pick{min-height:48px;font:16px Lora,serif;color:var(--fg);background:var(--btn);border:1px solid var(--bd);border-radius:6px;padding:0 14px;cursor:pointer}
+.pick{display:flex;align-items:center;justify-content:center;margin:16px 0 8px;background:var(--gold);color:#1a1408;border:0;font-size:18px}
+.sr{position:absolute;opacity:0;width:1px;height:1px}ul{list-style:none;margin:0;padding:0}
+.bk{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.bk img,.ph{width:64px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:var(--btn);display:block}
+.bk .o{background:none;border:0;text-align:left;padding:0;display:flex;flex-direction:column;gap:2px}.bk .o b{font-weight:normal;font-size:18px}
+details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;min-height:32px}#msg{color:#f0c9a0}
+/* reading view */
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+#bar button{min-height:40px;padding:0 10px;font-size:15px}#bar .sp{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--mute);font-size:14px;text-align:center}
+#page{max-width:680px;margin:0 auto;padding:22px 20px 30px}
+#txt{font-size:var(--fs,19px);line-height:1.65;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+#txt p{margin:0 0 .2em;text-indent:1.3em}#txt h1,#txt h2,#txt h3{text-align:center;margin:1.2em 0 .8em;text-indent:0}#txt h1{font-size:1.9em}#txt h2{font-size:1.6em}
+#txt img{max-width:100%;height:auto;display:block;margin:1em auto}#txt hr{border:0;text-align:center;margin:1.2em 0}#txt hr:after{content:"*   *   *";color:var(--mute)}
+#txt a{color:inherit}#txt blockquote{margin:1em 1.2em;font-style:italic}#txt nav ol{padding-left:1.2em}
+#nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;max-width:680px;margin:0 auto;padding:10px 20px 40px;border-top:1px solid var(--line)}
+#nav .m{text-align:center}#pos{position:fixed;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:6}
+.pan{position:fixed;inset:0;z-index:10;background:var(--bg);overflow:auto;padding:16px 18px 40px;padding-top:max(16px,env(safe-area-inset-top))}
+.pan .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.pan li button{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 4px;display:flex;justify-content:space-between;gap:12px}
+.pan li button[aria-current=true]{color:var(--gold)}.bm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line)}
+.bm button.go{border:0;background:none;text-align:left;padding:12px 4px;display:block}.bm small{display:block;color:var(--mute);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row button{flex:1}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--btn);border:1px solid var(--bd);padding:10px 16px;border-radius:6px;z-index:20;font-size:15px}
+</style></head><body>
+<main id="lib"><h1>Your library</h1><p>Open your EPUB once. The reader keeps the book on this device, remembers where you stopped, and lets you set bookmarks.</p>
+<label class="pick">Open an e-book<input class="sr" id="file" type="file" accept=".epub,application/epub+zip"></label><button type="button" id="inst" style="width:100%" hidden>Install as an app</button><p id="msg" role="status"></p><ul id="books"></ul>
+<details><summary>How it works</summary><p>1. Download the EPUB you bought or downloaded for free.</p><p>2. Tap Open an e-book and choose the file, usually in Downloads.</p><p>3. Read. The reader keeps your place by itself. Tap Bookmark to mark a page you want to find again.</p><p class="m">The book stays on your device. Nothing is uploaded. If your phone ever clears it, open the same EPUB again. Your place and bookmarks are saved separately and will still be there.</p></details>
+<details id="hs" open><summary>Put the library on your home screen</summary>
+<p>Then it opens like an app, with its own icon.</p>
+<p><b>iPhone and iPad</b></p><p>1. Open this page in Safari.</p><p>2. Tap the Share button (the square with an arrow pointing up). On iPhone it is at the bottom of the screen, on iPad at the top.</p><p>3. Scroll down and tap <b>Add to Home Screen</b>.</p><p>4. Tap <b>Add</b>.</p>
+<p><b>Android</b></p><p>1. Open this page in Chrome.</p><p>2. Tap the menu button (three dots) at the top right.</p><p>3. Tap <b>Add to Home screen</b> or <b>Install app</b>.</p><p>4. Tap <b>Install</b> or <b>Add</b>.</p>
+<p class="m">If you see the Install as an app button above, you can tap that instead.</p></details>
+<p class="m"><a href="https://allanswrites.com/">More books by Allan S</a> · <a href="../player/">Audiobook player</a></p></main>
+<div id="read" hidden>
+<div id="bar"><button type="button" id="back" aria-label="Library">Library</button><button type="button" id="tocb">Contents</button><span class="sp" id="where"></span><button type="button" id="mark">Bookmark</button><button type="button" id="optb" aria-label="Text settings">Aa</button></div>
+<article id="page"><div id="txt"></div></article>
+<div id="nav"><button type="button" id="prev">Previous</button><span class="m" id="cnum"></span><button type="button" id="next">Next</button></div>
+<div id="pos"></div></div>
+<div class="pan" id="toc" hidden><div class="hd"><h2>Contents</h2><button type="button" data-close>Close</button></div><ul id="tocl"></ul></div>
+<div class="pan" id="bms" hidden><div class="hd"><h2>Bookmarks</h2><button type="button" data-close>Close</button></div><button type="button" id="addbm" style="width:100%">Bookmark this page</button><p class="m" id="nobm">No bookmarks yet.</p><ul id="bml"></ul></div>
+<div class="pan" id="opt" hidden><div class="hd"><h2>Text</h2><button type="button" data-close>Close</button></div>
+<p>Size</p><div class="row"><button type="button" id="fsm">A−</button><button type="button" id="fsp">A+</button></div>
+<p>Colours</p><div class="row"><button type="button" data-th="">Dark</button><button type="button" data-th="sepia">Sepia</button><button type="button" data-th="light">Light</button></div></div>
+<div id="toast" hidden></div>
+<script>try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('hs').hidden=true;else if(!/android|iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById('hs').open=false}catch(e){}</script>
+<script src="reader.js"></script></body></html>
